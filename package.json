@@ -1,0 +1,25 @@
+{
+  "name": "imported-cars-web",
+  "version": "1.0.0",
+  "description": "Aplicativo web de vendas de carros importados com controle por função",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "cars",
+    "web",
+    "express",
+    "bootstrap"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}

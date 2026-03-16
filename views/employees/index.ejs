@@ -1,0 +1,51 @@
+<%- include('../partials/header', { title, currentUser, flash }) %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Funcionários</h1>
+  <a href="/employees/new" class="btn btn-gold">Novo funcionário</a>
+</div>
+
+<div class="table-responsive">
+  <table class="table align-middle table-hover">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nome</th>
+        <th>E-mail</th>
+        <th>Função</th>
+        <th>Status</th>
+        <th class="text-end">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!employees.length) { %>
+      <tr>
+        <td colspan="6" class="text-center text-muted py-4">Nenhum funcionário cadastrado.</td>
+      </tr>
+      <% } %>
+      <% employees.forEach((employee) => { %>
+      <tr>
+        <td><%= employee.id %></td>
+        <td><%= employee.name %></td>
+        <td><%= employee.email %></td>
+        <td><span class="badge text-bg-secondary"><%= employee.role %></span></td>
+        <td>
+          <% if (employee.active) { %>
+          <span class="badge text-bg-success">Ativo</span>
+          <% } else { %>
+          <span class="badge text-bg-danger">Inativo</span>
+          <% } %>
+        </td>
+        <td class="text-end">
+          <a href="/employees/<%= employee.id %>/edit" class="btn btn-sm btn-outline-secondary">Editar</a>
+          <form action="/employees/<%= employee.id %>/delete" method="post" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

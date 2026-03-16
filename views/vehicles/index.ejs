@@ -1,0 +1,59 @@
+<%- include('../partials/header', { title, currentUser, flash }) %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Veículos importados</h1>
+  <% if (currentUser.role === 'admin' || currentUser.role === 'gerente') { %>
+  <a href="/vehicles/new" class="btn btn-gold">Novo veículo</a>
+  <% } %>
+</div>
+
+<div class="table-responsive">
+  <table class="table align-middle table-hover">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Modelo</th>
+        <th>Ano</th>
+        <th>VIN</th>
+        <th>Status</th>
+        <th>Preço</th>
+        <th class="text-end">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!vehicles.length) { %>
+      <tr>
+        <td colspan="7" class="text-center text-muted py-4">Nenhum veículo cadastrado.</td>
+      </tr>
+      <% } %>
+      <% vehicles.forEach((vehicle) => { %>
+      <tr>
+        <td><%= vehicle.id %></td>
+        <td><%= vehicle.brand %> <%= vehicle.model %></td>
+        <td><%= vehicle.year %></td>
+        <td><%= vehicle.vin %></td>
+        <td>
+          <span class="badge <%= vehicle.status === 'disponivel' ? 'text-bg-success' : (vehicle.status === 'reservado' ? 'text-bg-warning' : 'text-bg-dark') %>">
+            <%= vehicle.status %>
+          </span>
+        </td>
+        <td>
+          <%= new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(vehicle.price) %>
+        </td>
+        <td class="text-end">
+          <% if (currentUser.role === 'admin' || currentUser.role === 'gerente') { %>
+          <a href="/vehicles/<%= vehicle.id %>/edit" class="btn btn-sm btn-outline-secondary">Editar</a>
+          <form action="/vehicles/<%= vehicle.id %>/delete" method="post" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+          </form>
+          <% } else { %>
+          <span class="text-muted small">Somente leitura</span>
+          <% } %>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

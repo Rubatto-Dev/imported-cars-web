@@ -1,0 +1,101 @@
+:root {
+  --bg-top: #f4f5f7;
+  --bg-bottom: #d8dce3;
+  --card: rgba(255, 255, 255, 0.82);
+  --border-soft: rgba(255, 255, 255, 0.55);
+  --text-dark: #181a1f;
+  --gold: #b8860b;
+  --gold-strong: #8c6800;
+}
+
+body.app-bg {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #ffffff 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
+  color: var(--text-dark);
+  font-family: "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.window-shell {
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+}
+
+.window-top {
+  background: linear-gradient(180deg, #f3f3f5 0%, #e8e9ed 100%);
+  border-bottom: 1px solid #d5d8df;
+  padding: 0.8rem 1rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.dot-red {
+  background: #ff5f57;
+}
+
+.dot-yellow {
+  background: #ffbd2e;
+}
+
+.dot-green {
+  background: #28c840;
+}
+
+.window-body {
+  padding: 1rem;
+}
+
+@media (min-width: 992px) {
+  .window-body {
+    padding: 1.5rem;
+  }
+}
+
+.brand-link {
+  color: #1f1f21;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.btn-gold {
+  --bs-btn-color: #111;
+  --bs-btn-bg: #d1a200;
+  --bs-btn-border-color: #d1a200;
+  --bs-btn-hover-color: #111;
+  --bs-btn-hover-bg: #b98d00;
+  --bs-btn-hover-border-color: #b98d00;
+  --bs-btn-active-color: #111;
+  --bs-btn-active-bg: #9f7900;
+  --bs-btn-active-border-color: #9f7900;
+  font-weight: 600;
+}
+
+.card-soft {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+}
+
+.table {
+  --bs-table-bg: transparent;
+}
+
+.table thead th {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #60636b;
+}

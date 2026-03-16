@@ -1,0 +1,66 @@
+<%- include('../partials/header', { title, currentUser, flash }) %>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-9">
+    <h1 class="h4 mb-3"><%= vehicle ? 'Editar veículo' : 'Novo veículo' %></h1>
+
+    <% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <form
+      action="<%= vehicle ? `/vehicles/${vehicle.id}/update` : '/vehicles' %>"
+      method="post"
+      class="card card-soft border-0"
+    >
+      <div class="card-body d-grid gap-3">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="brand" class="form-label">Marca</label>
+            <input id="brand" name="brand" class="form-control" value="<%= vehicle?.brand || '' %>" required />
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="model" class="form-label">Modelo</label>
+            <input id="model" name="model" class="form-control" value="<%= vehicle?.model || '' %>" required />
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <label for="year" class="form-label">Ano</label>
+            <input id="year" name="year" type="number" class="form-control" value="<%= vehicle?.year || '' %>" required />
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="price" class="form-label">Preço</label>
+            <input id="price" name="price" type="number" min="0" step="0.01" class="form-control" value="<%= vehicle?.price || '' %>" required />
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" name="status" class="form-select" required>
+              <% ['disponivel', 'reservado', 'vendido'].forEach((status) => { %>
+              <option value="<%= status %>" <%= (vehicle?.status || 'disponivel') === status ? 'selected' : '' %>><%= status %></option>
+              <% }) %>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="vin" class="form-label">VIN</label>
+          <input id="vin" name="vin" class="form-control" value="<%= vehicle?.vin || '' %>" required />
+        </div>
+
+        <div>
+          <label for="notes" class="form-label">Observações</label>
+          <textarea id="notes" name="notes" rows="3" class="form-control"><%= vehicle?.notes || '' %></textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/vehicles" class="btn btn-outline-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-gold">Salvar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

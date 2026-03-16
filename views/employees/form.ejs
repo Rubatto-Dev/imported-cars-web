@@ -1,0 +1,62 @@
+<%- include('../partials/header', { title, currentUser, flash }) %>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-8">
+    <h1 class="h4 mb-3"><%= employee ? 'Editar funcionário' : 'Novo funcionário' %></h1>
+
+    <% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <form
+      action="<%= employee ? `/employees/${employee.id}/update` : '/employees' %>"
+      method="post"
+      class="card card-soft border-0"
+    >
+      <div class="card-body d-grid gap-3">
+        <div>
+          <label for="name" class="form-label">Nome</label>
+          <input id="name" name="name" class="form-control" value="<%= employee?.name || '' %>" required />
+        </div>
+
+        <div>
+          <label for="email" class="form-label">E-mail</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="form-control"
+            value="<%= employee?.email || '' %>"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="role" class="form-label">Função</label>
+          <select id="role" name="role" class="form-select" required>
+            <% ['admin', 'gerente', 'vendedor'].forEach((role) => { %>
+            <option value="<%= role %>" <%= (employee?.role || 'vendedor') === role ? 'selected' : '' %>><%= role %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div>
+          <label for="password" class="form-label"><%= employee ? 'Nova senha (opcional)' : 'Senha' %></label>
+          <input id="password" name="password" type="password" class="form-control" <%= employee ? '' : 'required' %> />
+        </div>
+
+        <div class="form-check">
+          <input id="active" name="active" type="checkbox" class="form-check-input" <%= employee ? (employee.active ? 'checked' : '') : 'checked' %> />
+          <label class="form-check-label" for="active">Conta ativa</label>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/employees" class="btn btn-outline-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-gold">Salvar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('partials/header', { title, currentUser, flash }) %>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-6">
+    <div class="card card-soft border-0 h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted">Veículos cadastrados</h2>
+        <p class="display-6 mb-0"><%= vehicleCount %></p>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card card-soft border-0 h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted">Funcionários ativos e inativos</h2>
+        <p class="display-6 mb-0"><%= employeeCount %></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mt-4">
+  <a href="/vehicles" class="btn btn-gold">Gerenciar veículos</a>
+  <% if (currentUser.role === 'admin') { %>
+  <a href="/employees" class="btn btn-outline-secondary">Gerenciar funcionários</a>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
