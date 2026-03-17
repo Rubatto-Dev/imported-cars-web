@@ -1,16 +1,17 @@
 :root {
-  --bg-top: #f4f5f7;
-  --bg-bottom: #d8dce3;
-  --card: rgba(255, 255, 255, 0.82);
-  --border-soft: rgba(255, 255, 255, 0.55);
-  --text-dark: #181a1f;
-  --gold: #b8860b;
-  --gold-strong: #8c6800;
+  --bg-top: #161616;
+  --bg-bottom: #050505;
+  --card: rgba(18, 18, 18, 0.9);
+  --border-soft: rgba(212, 169, 73, 0.24);
+  --text-dark: #f3f3f3;
+  --gold: #d4a949;
+  --gold-strong: #b98d2f;
+  --gold-soft: #f0d088;
 }
 
 body.app-bg {
   min-height: 100vh;
-  background: radial-gradient(circle at top left, #ffffff 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
+  background: radial-gradient(circle at top left, #2a2a2a 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
   color: var(--text-dark);
   font-family: "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -24,8 +25,8 @@ body.app-bg {
 }
 
 .window-top {
-  background: linear-gradient(180deg, #f3f3f5 0%, #e8e9ed 100%);
-  border-bottom: 1px solid #d5d8df;
+  background: linear-gradient(180deg, #1c1c1c 0%, #111111 100%);
+  border-bottom: 1px solid rgba(212, 169, 73, 0.3);
   padding: 0.8rem 1rem;
 }
 
@@ -59,43 +60,115 @@ body.app-bg {
 }
 
 .brand-link {
-  color: #1f1f21;
+  color: var(--gold-soft);
   font-weight: 700;
   font-size: 1.15rem;
   letter-spacing: 0.02em;
 }
 
 .btn-gold {
-  --bs-btn-color: #111;
-  --bs-btn-bg: #d1a200;
-  --bs-btn-border-color: #d1a200;
-  --bs-btn-hover-color: #111;
-  --bs-btn-hover-bg: #b98d00;
-  --bs-btn-hover-border-color: #b98d00;
-  --bs-btn-active-color: #111;
-  --bs-btn-active-bg: #9f7900;
-  --bs-btn-active-border-color: #9f7900;
+  --bs-btn-color: #0b0b0b;
+  --bs-btn-bg: var(--gold);
+  --bs-btn-border-color: var(--gold);
+  --bs-btn-hover-color: #0b0b0b;
+  --bs-btn-hover-bg: #c59b3c;
+  --bs-btn-hover-border-color: #c59b3c;
+  --bs-btn-active-color: #0b0b0b;
+  --bs-btn-active-bg: var(--gold-strong);
+  --bs-btn-active-border-color: var(--gold-strong);
   font-weight: 600;
 }
 
 .card-soft {
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(20, 20, 20, 0.88);
+  border: 1px solid rgba(212, 169, 73, 0.2);
   border-radius: 14px;
 }
 
 .form-control,
 .form-select {
+  background: rgba(8, 8, 8, 0.9);
+  border: 1px solid rgba(212, 169, 73, 0.35);
+  color: #f0f0f0;
   border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: rgba(12, 12, 12, 0.95);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 0.2rem rgba(212, 169, 73, 0.2);
+  color: #fff;
+}
+
+.form-check-input {
+  background-color: #0f0f0f;
+  border-color: rgba(212, 169, 73, 0.45);
+}
+
+.form-check-input:checked {
+  background-color: var(--gold);
+  border-color: var(--gold);
 }
 
 .table {
   --bs-table-bg: transparent;
+  --bs-table-color: #e7e7e7;
+  --bs-table-border-color: rgba(212, 169, 73, 0.18);
+  --bs-table-striped-bg: rgba(212, 169, 73, 0.05);
+  --bs-table-hover-bg: rgba(212, 169, 73, 0.09);
 }
 
 .table thead th {
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #60636b;
+  color: var(--gold-soft);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #ebebeb;
+  --bs-btn-border-color: rgba(212, 169, 73, 0.5);
+  --bs-btn-hover-color: #0b0b0b;
+  --bs-btn-hover-bg: var(--gold);
+  --bs-btn-hover-border-color: var(--gold);
+  --bs-btn-active-color: #0b0b0b;
+  --bs-btn-active-bg: var(--gold-strong);
+  --bs-btn-active-border-color: var(--gold-strong);
+}
+
+.text-muted {
+  color: #b9b9b9 !important;
+}
+
+.text-secondary {
+  color: #c7c7c7 !important;
+}
+
+.border-bottom {
+  border-color: rgba(212, 169, 73, 0.26) !important;
+}
+
+.badge.text-bg-dark {
+  background: #0f0f0f !important;
+  border: 1px solid rgba(212, 169, 73, 0.35);
+}
+
+.alert-success {
+  color: #f3f3f3;
+  background-color: rgba(28, 56, 34, 0.78);
+  border-color: rgba(96, 180, 113, 0.42);
+}
+
+.alert-danger {
+  color: #f3f3f3;
+  background-color: rgba(85, 22, 22, 0.8);
+  border-color: rgba(214, 98, 98, 0.5);
+}
+
+code {
+  color: var(--gold-soft);
+  background: rgba(212, 169, 73, 0.12);
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
 }
